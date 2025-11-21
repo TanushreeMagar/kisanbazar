@@ -1,4 +1,4 @@
-"use client";
+"use client"; // Added as requested, typically for frameworks like Next.js
 
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -14,13 +14,15 @@ import { FaLeaf, FaUsers, FaShoppingBasket, FaHandshake } from "react-icons/fa";
 const HomePage = () => {
   const dispatch = useDispatch();
 
-  const { products, loading: productLoading } = useSelector(
+  // FIX APPLIED HERE: Added `= []` to provide a default empty array
+  // This prevents the variables from being `undefined` on the initial render.
+  const { products = [], loading: productLoading } = useSelector(
     (state) => state.products
   );
-  const { farmers, loading: farmerLoading } = useSelector(
+  const { farmers = [], loading: farmerLoading } = useSelector(
     (state) => state.farmers
   );
-  const { categories, loading: categoryLoading } = useSelector(
+  const { categories = [], loading: categoryLoading } = useSelector(
     (state) => state.categories
   );
 
@@ -29,6 +31,9 @@ const HomePage = () => {
     dispatch(getAllFarmers());
     dispatch(getCategories());
   }, [dispatch]);
+
+  // The rest of your code remains the same as it's already well-structured.
+  // The fix above prevents the crash, so this JSX will now render correctly.
 
   return (
     <div>

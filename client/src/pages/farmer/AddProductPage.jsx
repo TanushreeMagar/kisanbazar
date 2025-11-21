@@ -16,6 +16,7 @@ const AddProductPage = () => {
   const navigate = useNavigate();
 
   const { loading, success } = useSelector((state) => state.products);
+
   const { categories, loading: categoriesLoading } = useSelector(
     (state) => state.categories
   );
@@ -106,6 +107,9 @@ const AddProductPage = () => {
     }
   };
 
+  // ✅ MODIFICATION: Added console.log for debugging
+  console.log("Categories from Redux:", categories);
+
   if (loading || categoriesLoading) {
     return <Loader />;
   }
@@ -162,10 +166,12 @@ const AddProductPage = () => {
                 onChange={handleChange}
                 className={`form-input ${
                   errors.category ? "border-red-500" : ""
-                } pl-3`}
+                }`}
                 required
               >
-                <option value="">Select a category</option>
+                <option value="" disabled>
+                  Select a category
+                </option>
                 {categories.map((category) => (
                   <option key={category._id} value={category._id}>
                     {category.name}
@@ -173,7 +179,9 @@ const AddProductPage = () => {
                 ))}
               </select>
               {errors.category && (
-                <p className="text-red-500 text-xs mt-1">{errors.category}</p>
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.category}
+                </p>
               )}
             </div>
           </div>
@@ -198,7 +206,9 @@ const AddProductPage = () => {
               required
             ></textarea>
             {errors.description && (
-              <p className="text-red-500 text-xs mt-1">{errors.description}</p>
+              <p className="text-red-500 text-xs mt-1">
+                {errors.description}
+              </p>
             )}
           </div>
 
@@ -222,7 +232,7 @@ const AddProductPage = () => {
                   onChange={handleChange}
                   className={`form-input pl-7 ${
                     errors.price ? "border-red-500" : ""
-                  } pl-3`}
+                  }`}
                   step="0.01"
                   min="0"
                   required
@@ -245,7 +255,9 @@ const AddProductPage = () => {
                 name="unit"
                 value={formData.unit}
                 onChange={handleChange}
-                className={`form-input ${errors.unit ? "border-red-500" : ""}`}
+                className={`form-input ${
+                  errors.unit ? "border-red-500" : ""
+                }`}
                 required
               >
                 <option value="lb">Pound (lb)</option>
